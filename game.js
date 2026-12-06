@@ -17,7 +17,7 @@
       { emoji: '7️⃣', weight: 7, multiplier: 20, name: '777 Triple' },
       { emoji: '💎', weight: 4, multiplier: 30, name: 'Mega Jackpot' }
     ],
-    pairMultiplier: 2,
+    pairMultiplier: 1.5,
     xpPerSpin: 10
   };
 
