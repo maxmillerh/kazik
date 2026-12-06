@@ -4,7 +4,7 @@
   const CONFIG = {
     startBalance: 1000,
     minBet: 10,
-    maxBet: 1000,
+    maxBet: 100000,
     betStep: 10,
     dailyBonus: 250,
     storageKey: 'neonClubSave_v2',
