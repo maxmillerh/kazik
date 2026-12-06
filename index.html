@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <title>NEON CLUB — Smile Slots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NEON CLUB">
+        <span class="brand-mark">N</span><span>NEON<span class="brand-muted">CLUB</span><small>ARCADE • EST. 2026</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="online-pill"><i></i> LOCAL MODE</div>
+        <button class="icon-button" id="soundToggle" aria-label="Включить или выключить звук" title="Звук">♫</button>
+        <button class="icon-button" id="resetButton" aria-label="Сбросить прогресс" title="Сбросить прогресс">↻</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE HOUSE OF GOOD LUCK</div>
+        <h1>Поймай свой<br><span>звёздный момент.</span></h1>
+        <p>Три барабана. Большие эмоции. Только виртуальные монеты.</p>
+      </div>
+      <div class="hero-chip"><span>✦</span><div><b>LUCKY</b><small>IS A SKILL*</small></div></div>
+    </section>
+
+    <section class="dashboard">
+      <article class="balance-card panel">
+        <div class="card-label">ТВОЙ БАЛАНС <span class="live-dot"></span></div>
+        <div class="balance-line"><span class="coin-icon">◈</span><strong id="balance">1 000</strong><span class="coin-unit">COINS</span></div>
+        <div class="balance-foot"><span id="balanceHint">Твой путь начинается здесь</span><button id="dailyBonus" class="bonus-button">Забрать бонус <span>↗</span></button></div>
+      </article>
+      <article class="stat-card panel">
+        <div class="card-label">УРОВЕНЬ</div>
+        <div class="level-line"><strong id="level">01</strong><span id="levelName">Новичок</span></div>
+        <div class="progress-track"><span id="xpBar"></span></div>
+        <div class="progress-caption"><span id="xpText">0 / 250 XP</span><span>✦ XP</span></div>
+      </article>
+      <article class="stat-card panel stat-record">
+        <div class="card-label">ЛУЧШИЙ ВЫИГРЫШ</div>
+        <div class="record-value"><span>🏆</span><strong id="bestWin">0</strong></div>
+        <div class="record-caption">за одну игру</div>
+      </article>
+    </section>
+
+    <section class="game-layout">
+      <div class="machine panel">
+        <div class="machine-topline"><span class="machine-tag"><i></i> LIVE SLOT</span><span class="round-number" id="roundNumber">ROUND #0001</span></div>
+        <div class="machine-heading"><h2>SMILE <span>SLOTS</span></h2><div class="machine-subtitle">MEGA SPIN EDITION</div></div>
+        <div class="reel-frame">
+          <div class="reel-glow"></div>
+          <div class="reels" id="reels" aria-label="Игровые барабаны">
+            <div class="reel" id="reel0"><span>🍒</span></div>
+            <div class="reel" id="reel1"><span>⭐</span></div>
+            <div class="reel" id="reel2"><span>💎</span></div>
+          </div>
+          <div class="reel-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="result-message" id="resultMessage" aria-live="polite">
+          <span class="result-spark">✦</span><span id="resultText">Сделай ставку и испытай удачу</span><span class="result-spark">✦</span>
+        </div>
+        <div class="bet-panel">
+          <div class="bet-head"><span>ТВОЯ СТАВКА</span><span class="bet-limit">МИН. 10 <b>·</b> МАКС. 1 000</span></div>
+          <div class="bet-controls">
+            <button class="bet-adjust" id="betDown" aria-label="Уменьшить ставку">−</button>
+            <div class="bet-amount"><strong id="betValue">50</strong><small>COINS</small></div>
+            <button class="bet-adjust" id="betUp" aria-label="Увеличить ставку">+</button>
+            <div class="bet-presets"><button data-bet="25">25</button><button data-bet="50" class="selected">50</button><button data-bet="100">100</button><button data-bet="250">250</button><button data-bet="max">MAX</button></div>
+          </div>
+          <button class="spin-button" id="spinButton"><span class="spin-icon">✦</span><span id="spinLabel">КРУТИТЬ БАРАБАНЫ</span><span class="spin-arrow">→</span></button>
+          <div class="machine-foot"><span>⏎ ENTER — КРУТИТЬ</span><span>ИГРАЙ С УМОМ · ИГРАЙ ДЛЯ ФАНА</span></div>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel paytable-panel">
+          <div class="section-heading"><div><span class="section-kicker">KNOW YOUR ODDS</span><h3>Таблица выплат</h3></div><span class="heading-star">✦</span></div>
+          <div class="payout-list">
+            <div class="payout-row jackpot-row"><span class="payout-symbol">💎 💎 💎</span><span class="payout-name">MEGA JACKPOT</span><strong>×30</strong></div>
+            <div class="payout-row"><span class="payout-symbol">7️⃣ 7️⃣ 7️⃣</span><span class="payout-name">777 TRIPLE</span><strong>×20</strong></div>
+            <div class="payout-row"><span class="payout-symbol">⭐ ⭐ ⭐</span><span class="payout-name">ЗВЁЗДНЫЙ ДЖЕКПОТ</span><strong>×15</strong></div>
+            <div class="payout-row"><span class="payout-symbol">🍒 🍒 🍒</span><span class="payout-name">ВИШНЁВЫЙ БУМ</span><strong>×10</strong></div>
+            <div class="payout-row"><span class="payout-symbol">🙂 🙂 🙂</span><span class="payout-name">УЛЫБКА</span><strong>×8</strong></div>
+            <div class="payout-row"><span class="payout-symbol">● ● ○</span><span class="payout-name">ЛЮБАЯ ПАРА</span><strong>×2</strong></div>
+          </div>
+          <div class="paytable-note"><span>ⓘ</span> Выплата включает возвращённую ставку. Три одинаковых символа дают указанный множитель.</div>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="section-heading"><div><span class="section-kicker">YOUR SESSION</span><h3>Статистика</h3></div><span class="stats-icon">▥</span></div>
+          <div class="stats-grid">
+            <div><small>ИГР СЫГРАНО</small><strong id="gamesPlayed">0</strong></div>
+            <div><small>ПОБЕД</small><strong id="wins">0</strong></div>
+            <div><small>ВСЕГО ВЫИГРАНО</small><strong id="totalWon">0</strong></div>
+            <div><small>WIN RATE</small><strong id="winRate">0%</strong></div>
+          </div>
+        </section>
+        <section class="tip-card"><span class="tip-icon">✧</span><div><b>Маленький совет</b><p>Ставка — это часть стратегии. Выбирай комфортный размер и получай удовольствие от игры.</p></div></section>
+      </aside>
+    </section>
+
+    <section class="bottom-strip">
+      <div><span class="strip-icon">✦</span><span><b>ТВОЯ ИГРА — ТВОИ ПРАВИЛА</b><small>Прогресс сохраняется прямо в этом браузере</small></span></div>
+      <div class="disclaimer">*Только развлекательная игра. Виртуальные монеты не имеют денежной стоимости.</div>
+    </section>
+    <footer>NEON CLUB <span>© 2026</span><span class="footer-right">MADE FOR FUN, NOT FOR PROFIT.</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="win-overlay" id="winOverlay" aria-hidden="true">
+    <div class="win-modal"><div class="win-crown">✦</div><div class="win-eyebrow">LUCKY MOMENT</div><h2 id="winTitle">НЕВЕРОЯТНО!</h2><p id="winDescription">Ты поймал большую комбинацию</p><strong id="winAmount">+1 500</strong><button id="closeWin">ПРОДОЛЖИТЬ</button></div>
+  </div>
+</body>
+</html>
